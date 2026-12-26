@@ -1,0 +1,40 @@
+.adm{display:flex;min-height:100dvh;background:var(--bg);color:var(--fg)}
+.adm button{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer}
+.adm button.primary{background:var(--fg);color:var(--bg)}
+.adm-side{position:sticky;top:0;height:100dvh;flex-shrink:0;display:flex;flex-direction:column;gap:4px;padding:16px 10px;background:var(--soft);overflow:hidden}
+.adm .adm-side button{display:flex;align-items:center;gap:12px;border:0;background:none;padding:10px 12px;text-transform:capitalize;white-space:nowrap}
+.adm-side button svg{flex-shrink:0}
+.adm-side span{display:none}.adm-side.wide span{display:inline}
+.adm .adm-side button.on{background:var(--card);font-weight:700}
+.adm .adm-side button.out{margin-top:auto}
+.adm .adm-burger{display:none}
+.adm-main{flex:1;min-width:0;padding:20px}
+.adm-top{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-bottom:16px}
+.adm-top p{margin-right:auto}
+.adm-table{overflow-x:auto}
+.adm table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}
+.adm th{color:#777;font-weight:600}
+.adm th,.adm td{padding:12px;border-bottom:1px solid var(--line);white-space:nowrap;max-width:280px;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.adm td img{width:40px;height:40px;object-fit:contain}
+.adm-modal{position:fixed;inset:0;z-index:50;background:#0008;display:grid;place-items:center;padding:16px}
+.adm-modal form{width:min(520px,100%);max-height:90dvh;overflow:auto;display:grid;gap:12px;padding:20px;border-radius:14px;background:var(--card)}
+.adm-modal label{display:grid;gap:4px;font-size:14px}
+.adm-modal :is(input,textarea){width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit}
+.adm-modal form>div{display:flex;justify-content:flex-end;gap:8px}
+@media(max-width:760px){.adm{display:block}.adm .adm-burger{display:block;margin:12px}.adm-side{display:none!important}.adm-side.show{display:flex!important;position:fixed;inset:0 auto 0 0;z-index:40}}
+.adm-logo{display:flex;align-items:center;gap:10px;padding:0 6px 16px;font-weight:700;white-space:nowrap}
+.adm-logo img{width:32px;height:32px;object-fit:contain;flex-shrink:0}
+.adm-login{min-height:100dvh;display:grid;place-items:center;padding:16px;background:var(--bg);color:var(--fg);text-align:center}
+.adm-login>div{width:min(448px,100%);padding:36px 32px;border-radius:24px;background:var(--card);box-shadow:0 20px 50px #0002}
+.adm-login h1{margin:0;font-size:30px;font-weight:300}.adm-login p{font-size:14px;color:#777}
+.adm-login form{display:grid;gap:12px;margin-top:32px}
+.adm-login label{display:flex;align-items:center;height:58px;padding:0 8px 0 24px;border:1px solid var(--line);border-radius:99px;background:var(--soft)}
+.adm-login input{flex:1;min-width:0;border:0;background:none;color:var(--fg);font:inherit;outline:0}
+.adm-login label:focus-within{border-color:var(--fg)}
+.adm-login button{width:40px;height:40px;border:0;border-radius:50%;background:#8883;color:var(--fg);cursor:pointer;font-size:20px}
+.adm-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.adm-stats>div,.adm-chart{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--card)}
+.adm-stats b{display:block;font-size:28px}
+.adm-chart header{display:flex;gap:14px;margin-bottom:14px;font-size:14px}.adm-chart header b{margin-right:auto}
+.adm-chart .a{color:#00bba7}.adm-chart .b{color:#f6339a}
+.adm-chart svg{width:100%;height:auto}.adm-chart text{font-size:11px;fill:#888}

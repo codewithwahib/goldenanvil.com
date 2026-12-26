@@ -1,0 +1,6 @@
+.root{position:relative;isolation:isolate;cursor:default}
+.lens{position:absolute;z-index:-1;left:var(--tidal-lens-x,50%);top:var(--tidal-lens-y,50%);width:180px;height:180px;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--tidal-accent) 10%,transparent),transparent 70%);opacity:0;pointer-events:none;transition:opacity .3s}
+.root[data-active] .lens{opacity:1}
+.copy{display:inline-block}
+.glyph{display:inline-block;transform:translate(var(--tidal-x,0),var(--tidal-y,0)) rotate(var(--tidal-rotate,0deg)) scale(var(--tidal-scale,1));transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.space{white-space:pre}

@@ -1,0 +1,23 @@
+.pp-wrap{width:100%;max-width:520px;margin:0 auto}
+.pp{display:flex;flex-direction:column;gap:14px;width:100%;padding:32px;background-color:var(--bg);color:var(--fg);border:1px solid var(--fg);border-radius:16px}
+.pp h2{font-size:30px}
+.pp label{display:grid;gap:6px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.pp :is(input,textarea){width:100%;background:var(--bg);color:var(--fg);border:1px solid var(--fg);border-radius:12px;padding:10px 14px;font-size:14px;resize:vertical}
+.pp ::placeholder{color:var(--muted);opacity:.6}
+.pp button{align-self:flex-start;border:1px solid var(--fg);border-radius:12px;background:var(--fg);color:var(--bg);padding:12px 28px;font-weight:700;cursor:pointer}
+.pp small{letter-spacing:.08em}
+.pp-sent{align-items:center;text-align:center}
+.pp-sent button{align-self:center}
+/* outline follows the folded shape, so the paper stays visible on the page */
+.pp-wrap.folding{filter:drop-shadow(2px 0 0 var(--fg)) drop-shadow(-2px 0 0 var(--fg)) drop-shadow(0 2px 0 var(--fg)) drop-shadow(0 -2px 0 var(--fg));animation:pp-go 2s cubic-bezier(.6,0,.6,1) forwards;pointer-events:none}
+.folding .pp{border-color:transparent;background-image:radial-gradient(circle at 50% 0,var(--fg) 0 70px,transparent 71px),radial-gradient(circle at 15% 75%,var(--fg) 0 70px,transparent 71px),radial-gradient(circle at 85% 75%,var(--fg) 0 70px,transparent 71px),linear-gradient(135deg,var(--fg) 0 60px,transparent 61px),linear-gradient(225deg,var(--fg) 0 60px,transparent 61px),linear-gradient(45deg,var(--fg) 0 60px,transparent 61px),linear-gradient(315deg,var(--fg) 0 60px,transparent 61px);animation:pp-fold 2s cubic-bezier(.6,0,.6,1) forwards}
+@keyframes pp-fold{
+0%{clip-path:polygon(0 0,50% 0,100% 0,100% 100%,0 100%)}
+25%{clip-path:polygon(0 30%,50% 0,100% 30%,100% 100%,0 100%)}
+50%,100%{clip-path:polygon(15% 75%,50% 0,85% 75%,50% 60%,50% 60%)}}
+@keyframes pp-go{
+0%{transform:none}
+25%{transform:perspective(900px) rotateX(18deg) scale(.85)}
+50%{transform:rotate(25deg) scale(.65)}
+100%{transform:translate(70vw,-80vh) rotate(48deg) scale(.2);opacity:0}}
+@media(prefers-reduced-motion:reduce){.pp-wrap.folding,.folding .pp{animation:none}}

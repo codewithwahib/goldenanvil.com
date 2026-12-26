@@ -1,0 +1,23 @@
+import LogoScroll from "@/components/ui/logo-scroll";
+import Faq from "@/components/ui/faq";
+import Hero from "@/components/Hero";
+import EntryPointCta from "@/components/ui/entry-point-cta";
+import { getSettings } from "@/lib/settings";
+
+export default async function Home() {
+  const s = await getSettings();
+  return (
+    <main>
+      <Hero />
+      <LogoScroll />
+      <EntryPointCta
+        theme="paper"
+        href="/contact-us"
+        eyebrow="Golden Anvil Co"
+        headline="Have a project? Let’s talk."
+        details={[s.email, s.phone, "Excelsior Springs, MO"]}
+      />
+      <Faq />
+    </main>
+  );
+}
