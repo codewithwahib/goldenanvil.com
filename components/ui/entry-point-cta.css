@@ -8,7 +8,7 @@
 .epcta__eyebrow{font-size:14px}
 .epcta__arrow{margin-left:auto}
 .epcta__arrow svg{display:block;width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.5}
-.epcta__headline{font:500 clamp(32px,5vw,60px)/1 var(--serif),serif;letter-spacing:-.04em}
+.epcta__headline{font-size:clamp(32px,4.5vw,56px);font-weight:500;line-height:1;letter-spacing:-.04em}
 .epcta__details{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;font-size:15px}
 .epcta[data-motion="reduced"] .epcta__fill{transition:none}
 @media(prefers-reduced-motion:reduce){.epcta__fill{transition:none}}

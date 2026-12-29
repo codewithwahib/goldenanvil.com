@@ -1,7 +1,6 @@
 import NewsSpotlight from "@/components/ui/news-spotlight";
 import StaggerSlider from "@/components/ui/stagger-slider";
 import { TidalTypeText } from "@/components/ui/tidal-type-text";
-import { LINKEDIN } from "@/lib/data";
 import { supabase } from "@/lib/supabase";
 
 export const metadata = { title: "News | Golden Anvil Co" };
@@ -15,7 +14,6 @@ export default async function News() {
       <TidalTypeText as="h1" text="News" strength={14} className="products-title" />
       <NewsSpotlight />
       <StaggerSlider />
-      {!data?.length && <p>Follow us on <a href={LINKEDIN}>LinkedIn</a>.</p>}
       {data?.map((n) => (
         <article key={n.id} className="news">
           <h2>{n.title}</h2>

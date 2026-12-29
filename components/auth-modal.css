@@ -1,0 +1,15 @@
+.auth-shade{position:fixed;inset:0;z-index:80;background:rgb(0 0 0/.15)}
+.auth-panel{position:absolute;inset:0 0 0 auto;width:min(420px,100%);overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding:64px 28px 28px;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(14px);border-left:1px solid var(--line);animation:auth-in .25s ease both}
+@keyframes auth-in{from{translate:100% 0}}
+.auth-panel h2{font-size:36px}
+.auth-panel form{display:flex;flex-direction:column;gap:14px}
+.auth-panel label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:500}
+.auth-panel input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:transparent;color:var(--fg);font:inherit}
+.auth-panel .pass{position:relative;display:block}
+.auth-panel .pass input{padding-right:48px}
+.auth-panel .icon{border:0;background:none;color:var(--fg);cursor:pointer;display:grid;place-items:center}
+.auth-panel .eye{position:absolute;inset:0 12px 0 auto}
+.auth-panel .x{position:absolute;top:18px;right:20px}
+.auth-panel .link{border:0;background:none;color:#8b5cf6;font:inherit;font-size:14px;cursor:pointer}
+.auth-panel .btn{width:100%;border-radius:14px}
+@media(prefers-reduced-motion:reduce){.auth-panel{animation:none}}

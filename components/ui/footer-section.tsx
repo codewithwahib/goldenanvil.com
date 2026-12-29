@@ -6,6 +6,7 @@ import { Linkedin, Mail, Phone, Send } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { useSite } from "@/lib/site";
 import { tel } from "@/lib/settings";
+import WordmarkReveal from "@/components/ui/wordmark-reveal";
 
 const link = "block no-underline hover:opacity-60";
 const round = "grid h-10 w-10 place-items-center rounded-full border border-solid border-border hover:bg-foreground hover:text-background";
@@ -47,6 +48,7 @@ export function Footerdemo() {
               <Link href="/" className={link}>Home</Link>
               <Link href="/products" className={link}>Products</Link>
               <Link href="/news" className={link}>News</Link>
+              <Link href="/downloads" className={link}>Downloads</Link>
               <Link href="/careers" className={link}>Careers</Link>
               <Link href="/contact-us" className={link}>Contact</Link>
             </nav>
@@ -73,7 +75,8 @@ export function Footerdemo() {
             {note && <p role="status" className="mt-2 text-xs">{note}</p>}
           </div>
         </div>
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-0 border-t border-solid border-border pt-8 text-sm">
+        <WordmarkReveal text="Goldenanvil" />
+        <div className="relative flex flex-wrap items-center justify-between gap-4 pt-8 text-sm">
           <p>© {new Date().getFullYear()} Golden Anvil. All rights reserved.</p>
           <p>Developed By: <strong>Muhammad Hassan Jaffer</strong></p>
         </div>

@@ -2,9 +2,9 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { LOGO } from "@/lib/data";
-import { Boxes, Briefcase, Building2, LayoutDashboard, HelpCircle, LogOut, Mail, Menu, Newspaper, Settings, Users, X } from "lucide-react";
+import { Boxes, Briefcase, Image as ImageIcon, Building2, FileText, Download, LayoutDashboard, HelpCircle, LogOut, Mail, Menu, MessageSquare, Newspaper, Settings, Users, X } from "lucide-react";
 
-const ICONS: Record<string, any> = { dashboard: LayoutDashboard, clients: Building2, settings: Settings, faqs: HelpCircle, products: Boxes, news: Newspaper, jobs: Briefcase, inquiries: Mail, subscribers: Users };
+const ICONS: Record<string, any> = { dashboard: LayoutDashboard, clients: Building2, settings: Settings, popup: ImageIcon, faqs: HelpCircle, products: Boxes, news: Newspaper, jobs: Briefcase, downloads: Download, applications: FileText, inquiries: Mail, contacts: MessageSquare, subscribers: Users };
 
 type Props = { tabs: string[]; active: string; onSelect: (t: string) => void; onLogout: () => void };
 

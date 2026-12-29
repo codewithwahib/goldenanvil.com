@@ -1,0 +1,38 @@
+.hiw{padding:80px 24px;background-image:repeating-linear-gradient(transparent 0 31px,color-mix(in srgb,var(--fg) 7%,transparent) 31px 32px)}
+.hiw>h2{text-align:center;margin-bottom:48px}
+.hiw-board{position:relative;max-width:1000px;margin:auto;display:flex;flex-direction:column;gap:32px}
+.hiw-board>svg{display:none}
+.hiw-board>svg path{fill:none;stroke:var(--muted);stroke-width:2;stroke-dasharray:8 6;opacity:.4;vector-effect:non-scaling-stroke;animation:hiw-dash 3s linear infinite}
+@keyframes hiw-dash{to{stroke-dashoffset:-140}}
+.hiw-card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:8px;text-align:center;box-shadow:0 10px 24px rgb(0 0 0/.1);transition:scale .3s}
+.hiw-card>svg{margin:4px auto 16px}
+.hiw-card>div{text-align:left;padding:16px;border-radius:16px;background:var(--soft);border:1px solid var(--line)}
+.hiw-card b{display:block;font:400 34px "Comic Sans MS","Chalkboard SE",sans-serif;margin-bottom:14px}
+.hiw-card h3{font-size:22px;line-height:1.1;margin-bottom:8px}
+.hiw-card p{font-size:14px;line-height:1.45;color:var(--muted)}
+.hiw-card:hover{scale:1.05;z-index:2}
+/* har screen par wahi zigzag layout */
+.hiw-board{display:block;height:1130px}
+.hiw-board>svg{display:block;position:absolute;inset:0;width:100%;height:100%}
+.hiw-card{position:absolute;width:280px;rotate:5deg}
+.hiw-card:nth-of-type(even){rotate:-5deg}
+.hiw-card:nth-of-type(1){top:0;left:15%}
+.hiw-card:nth-of-type(2){top:120px;right:15%}
+.hiw-card:nth-of-type(3){top:420px;left:15%}
+.hiw-card:nth-of-type(4){top:560px;right:10%}
+.hiw-card:nth-of-type(5){top:840px;left:15%}
+@media(max-width:860px){
+  .hiw{padding-inline:14px}
+  .hiw-card{width:56%}
+  .hiw-card:nth-of-type(odd){left:0}
+  .hiw-card:nth-of-type(even){right:0}
+  .hiw-card:nth-of-type(2){top:200px}
+  .hiw-card:nth-of-type(3){top:430px}
+  .hiw-card:nth-of-type(4){top:650px}
+  .hiw-card:nth-of-type(5){top:870px}
+  .hiw-card>div{padding:12px}
+  .hiw-card b{font-size:26px;margin-bottom:8px}
+  .hiw-card h3{font-size:16px}
+  .hiw-card p{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.hiw-board>svg path{animation:none}}

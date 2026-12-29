@@ -1,9 +1,12 @@
-import { Inter, Newsreader } from "next/font/google";
+const Inter = (_: any) => ({ variable: "" }), Newsreader = Inter;
 import { Header, Footer } from "@/components/Chrome";
 import { getSettings } from "@/lib/settings";
 import { SiteProvider } from "@/lib/site";
 import Track from "@/components/track";
+import ChatBot from "@/components/chatbot";
+import PromoPopup from "@/components/promo-popup";
 import "./globals.css";
+import { cookies } from "next/headers";
 
 export const dynamic = "force-dynamic";
 
@@ -13,13 +16,14 @@ export const metadata = { title: "Golden Anvil Co", description: "Your electrifi
 
 export default async function Layout({ children }: { children: React.ReactNode }) {
   const site = await getSettings();
+  // har visitor ki apni theme cookie mai; default light
+  const theme = (await cookies()).get("theme")?.value === "dark" ? "dark" : "light";
   return (
-    <html lang="en" className={`${sans.variable} ${serif.variable}`} suppressHydrationWarning>
+    <html data-theme={theme} lang="en" className={`${sans.variable} ${serif.variable}`} suppressHydrationWarning>
       <head>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" />
-        <script dangerouslySetInnerHTML={{ __html: `try{document.documentElement.dataset.theme=localStorage.getItem("theme")||"light"}catch(e){}` }} />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Roboto:ital,wght@0,100..900;1,100..900&family=JetBrains+Mono:wght@400;500;600&display=swap" />
       </head>
-      <body><SiteProvider value={site}><Track /><Header />{children}<Footer /></SiteProvider></body>
+      <body><SiteProvider value={site}><Track /><Header />{children}<Footer /><ChatBot /><PromoPopup image={site.popup_image} /></SiteProvider></body>
     </html>
   );
 }

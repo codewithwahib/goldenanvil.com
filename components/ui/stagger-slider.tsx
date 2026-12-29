@@ -15,7 +15,7 @@ export default function StaggerSlider() {
       {PRODUCTS.map((p, index) => {
         const pos = ((index - start + len) % len) - mid;
         return (
-          <article key={p.name} onClick={() => move(pos)} className={pos === 0 ? "on" : ""}
+          <article key={p.name} onClick={() => move(pos)} className={pos === 0 ? "on" : Math.abs(pos) > 1 ? "far" : ""}
             style={{ zIndex: 10 - Math.abs(pos), transform: `translate(-50%,-50%) translateX(calc(var(--s) * ${pos / 1.5})) translateY(${pos === 0 ? -40 : pos % 2 ? 15 : -15}px) rotate(${pos === 0 ? 0 : pos % 2 ? 2.5 : -2.5}deg)` }}>
             <img src={p.img} alt="" />
             <h3>{p.name}</h3>

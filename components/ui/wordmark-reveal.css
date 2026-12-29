@@ -1,0 +1,14 @@
+.wm{width:100%;margin-top:40px;font-size:100px;font-weight:800;line-height:1;letter-spacing:-.04em;user-select:none;--drop:0px}
+.wm-row{width:max-content;white-space:nowrap;padding-right:.04em;clip-path:inset(-100% 0 calc(var(--drop) - .02em) 0);margin-bottom:calc(var(--drop) * -1)}
+.wm-base{display:inline-block;width:0;height:0;vertical-align:baseline}
+.wm-letter{display:inline-block;transform:translateY(110%);transition:transform .62s cubic-bezier(.2,.8,.2,1)}
+.wm.in .wm-letter{transform:none}
+/* hover: letter thora uthta hai aur us par chamak guzarti hai */
+.wm-letter>span{display:inline-block;padding-right:.06em;margin-right:-.06em;background:linear-gradient(105deg,var(--fg) 46%,#999 50%,var(--fg) 54%) 100% 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;transition:translate .15s}
+.wm-letter:hover>span{translate:0 -6px;background-position:0 0;transition:translate .15s,background-position .64s}
+.wm-floor{position:relative;height:1px;background:var(--line)}
+.wm-mirror{height:.42em;margin-bottom:-.42em;pointer-events:none;overflow:hidden;opacity:0;-webkit-mask-image:linear-gradient(#000,transparent 92%);mask-image:linear-gradient(#000,transparent 92%);transition:opacity .4s}
+.wm.in .wm-mirror{opacity:.11;transition-delay:1.7s}
+.wm-mirror>div{white-space:nowrap;transform:scaleY(-1);margin-top:calc(var(--drop) * -1);filter:blur(1px)}
+.wm-mirror span{display:inline-block}
+@media(prefers-reduced-motion:reduce){.wm-letter{transform:none;transition:none}.wm-mirror{opacity:.11;transition:none}}

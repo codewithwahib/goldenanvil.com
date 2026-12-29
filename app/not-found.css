@@ -1,0 +1,7 @@
+.nf{display:grid;justify-items:center;align-content:center;gap:12px;min-height:80dvh;padding:24px;text-align:center;background:#fff;color:#000}
+.nf-art{position:relative;width:min(700px,100%);height:clamp(250px,50vw,400px)}
+.nf-art::before{content:"";position:absolute;inset:0;background:url(https://cdn.21st.dev/assets/mirror/35/354f63f88b57aceea4536df0c0cff0c3592aa46fe887ff910751fefc12f3e76c.gif) center/contain no-repeat;filter:grayscale(1) contrast(1.1)}
+.nf h1{position:relative;font-size:clamp(60px,12vw,96px)}
+.nf h2{font-size:clamp(24px,4vw,32px)}
+.nf p{color:#666}
+.nf .btn.dark{background:#000;border-color:#000;color:#fff}

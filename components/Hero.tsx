@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { useSite } from "@/lib/site";
+import InquiryModal from "@/components/inquiry-modal";
 
 // first upload stays in the centre, the rest orbit it (files in public/hero)
 const IMAGES = ["busway", "generator", "abb-1", "abb-2", "panel", "dry-type", "pad-mounted"].map((n) => `/hero/${n}.png`);
@@ -37,6 +37,14 @@ export default function Hero() {
   const site = useSite();
   const root = useRef<HTMLElement>(null);
   const spin = useRef<HTMLDivElement>(null);
+  const [inquiry, setInquiry] = useState(false);
+  const [slide, setSlide] = useState(0);
+  const slides = ["/hero/main.png", ...IMAGES];
+  // mobile: images aik aik kar ke badalti hain
+  useEffect(() => {
+    const id = setInterval(() => setSlide((n) => (n + 1) % (IMAGES.length + 1)), 2500);
+    return () => clearInterval(id);
+  }, []);
 
   useEffect(() => {
     const el = root.current!, ring = spin.current!;
@@ -74,9 +82,10 @@ export default function Hero() {
         <Typing L1={site.hero_line1} L2={site.hero_line2} />
         <p className="sub">{site.hero_text}</p>
         <div className="cta">
-          <Link className="btn dark" href="/contact-us">Send an inquiry</Link>
+          <button type="button" className="btn dark" onClick={() => setInquiry(true)}>Send an inquiry</button>
           <a className="btn" href="/products">View products</a>
         </div>
+        <img key={slide} className="slide" src={slides[slide]} alt="Golden Anvil equipment" />
         <div className="scene"><div className="world">
           <img className="centre" src="/hero/main.png" alt="Golden Anvil transformer" />
           <div className="hring"><div className="orb"><div className="spin" ref={spin} /></div></div>
@@ -86,6 +95,7 @@ export default function Hero() {
         <p className="corner bl">Data center, industrial<br />and commercial power.</p>
         <p className="corner br">Manufactured in<br />Excelsior Springs, MO.</p>
       </div>
+      {inquiry && <InquiryModal onClose={() => setInquiry(false)} />}
     </section>
   );
 }

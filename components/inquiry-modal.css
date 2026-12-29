@@ -1,0 +1,16 @@
+.inq{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px;background:#0002;backdrop-filter:blur(3px)}
+.inq-box{position:relative;width:min(720px,100%);max-height:96dvh;overflow:auto;padding:22px 24px;border-radius:24px;border:1px solid var(--line);background:var(--bg);color:var(--fg);box-shadow:0 30px 60px -20px #0006}
+.inq-x{position:absolute;top:14px;right:14px;border:0;background:none;color:var(--fg);cursor:pointer}
+.inq-head{display:grid;justify-items:center;gap:6px;text-align:center}
+.inq-head h2{font-size:26px}
+.inq form{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:14px}
+.inq label{display:grid;min-width:0;align-content:start}
+.inq textarea{height:52px;resize:none}
+.inq form label:has(textarea),.inq form [role="alert"],.inq form .btn{grid-column:1/-1}
+.inq form .btn{display:flex;justify-content:center;align-items:center;gap:8px}
+.inq .link{border:0;background:none;color:var(--fg);text-decoration:underline;cursor:pointer;font:inherit;font-size:14px}
+@media(max-width:520px){
+  .inq{padding:10px}
+  .inq-box{padding:18px 14px}
+  .inq form{gap:8px 12px}
+}

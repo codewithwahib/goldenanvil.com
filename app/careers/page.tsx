@@ -1,6 +1,6 @@
 import { ChevronDown } from "lucide-react";
 import { TidalTypeText } from "@/components/ui/tidal-type-text";
-import { EMAIL } from "@/lib/data";
+import ApplyButton from "@/components/apply-modal";
 import { supabase } from "@/lib/supabase";
 
 export const metadata = { title: "Careers | Golden Anvil" };
@@ -23,7 +23,7 @@ export default async function Careers() {
                 <p style={{ whiteSpace: "pre-line" }}>{job.description}</p>
                 <h3>Requirements</h3>
                 <p style={{ whiteSpace: "pre-line" }}>{job.requirements}</p>
-                <a className="btn dark" href={`mailto:${EMAIL}?subject=${encodeURIComponent("Application: " + job.title)}`}>Apply now</a>
+                <ApplyButton job={job.title} />
               </div>
             </details>
           ))}

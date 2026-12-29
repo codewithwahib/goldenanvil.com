@@ -19,7 +19,6 @@ export default async function Contact() {
   return (
     <main className="wrap page cg">
       <div className="cg-head">
-        <span className="cg-badge">Contact</span>
         <TidalTypeText as="h1" text="Contact us" strength={14} className="products-title" />
         <p>Tell us about your project and let us know how we can help.</p>
       </div>
