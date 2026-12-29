@@ -1,8 +1,9 @@
+import { page } from "@/lib/seo";
 import { TidalTypeText } from "@/components/ui/tidal-type-text";
 import DownloadCarousel from "@/components/ui/download-carousel";
 import { supabase } from "@/lib/supabase";
 
-export const metadata = { title: "Downloads | Golden Anvil Co" };
+export const metadata = page("Product Datasheets & Downloads", "Download Golden Anvil Co datasheets and brochures for switchboards, transformers and more.", "/downloads");
 export const dynamic = "force-dynamic";
 
 export default async function Downloads() {

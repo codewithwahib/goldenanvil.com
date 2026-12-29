@@ -1,3 +1,4 @@
+import { page } from "@/lib/seo";
 import { TidalTypeText } from "@/components/ui/tidal-type-text";
 import { ProductHighlightCard } from "@/components/ProductCard";
 import { PRODUCTS } from "@/lib/data";
@@ -5,7 +6,7 @@ import { supabase } from "@/lib/supabase";
 
 export const dynamic = "force-dynamic";
 
-export const metadata = { title: "Products | Golden Anvil Co" };
+export const metadata = page("Transformers, Switchgear, Generators & Busways", "Browse Golden Anvil Co electrical products: transformers, switchgear, generators and busways.", "/products");
 
 // same order as PRODUCTS
 const CARDS = [

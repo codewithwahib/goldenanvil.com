@@ -12,7 +12,7 @@ export default function DownloadCarousel({ items }: { items: DownloadItem[] }) {
   // aik card aagay / peechay; aakhir par pohanch kar shuru mai wapas
   const move = (dir: 1 | -1) => {
     const el = track.current!;
-    const step = el.firstElementChild!.getBoundingClientRect().width + 16;
+    const step = el.firstElementChild!.getBoundingClientRect().width + 14;
     const max = el.scrollWidth - el.clientWidth;
     if (dir === 1 && el.scrollLeft >= max - 5) el.scrollTo({ left: 0, behavior: "smooth" });
     else if (dir === -1 && el.scrollLeft <= 5) el.scrollTo({ left: max, behavior: "smooth" });

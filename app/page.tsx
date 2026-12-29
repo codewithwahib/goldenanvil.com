@@ -5,6 +5,8 @@ import Hero from "@/components/Hero";
 import EntryPointCta from "@/components/ui/entry-point-cta";
 import { getSettings } from "@/lib/settings";
 
+export const metadata = { alternates: { canonical: "/" } };
+
 export default async function Home() {
   const s = await getSettings();
   return (

@@ -1,9 +1,10 @@
+import { page } from "@/lib/seo";
 import { ChevronDown } from "lucide-react";
 import { TidalTypeText } from "@/components/ui/tidal-type-text";
 import ApplyButton from "@/components/apply-modal";
 import { supabase } from "@/lib/supabase";
 
-export const metadata = { title: "Careers | Golden Anvil" };
+export const metadata = page("Careers", "View open roles and apply to work at Golden Anvil Co.", "/careers");
 export const dynamic = "force-dynamic";
 
 export default async function Careers() {

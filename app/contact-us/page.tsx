@@ -1,10 +1,11 @@
+import { page } from "@/lib/seo";
 import { Linkedin, Mail, MapPin, Phone } from "lucide-react";
 import Globe from "@/components/ui/globe";
 import PaperPlane from "@/components/ui/paper-plane";
 import { TidalTypeText } from "@/components/ui/tidal-type-text";
 import { getSettings, tel } from "@/lib/settings";
 
-export const metadata = { title: "Contact us | Golden Anvil" };
+export const metadata = page("Contact Us", "Contact Golden Anvil Co in Excelsior Springs, MO about your electrification project.", "/contact-us");
 
 const maps = (q: string) => "https://www.google.com/maps?q=" + encodeURIComponent(q);
 export default async function Contact() {

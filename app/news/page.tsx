@@ -1,9 +1,10 @@
+import { page } from "@/lib/seo";
 import NewsSpotlight from "@/components/ui/news-spotlight";
 import StaggerSlider from "@/components/ui/stagger-slider";
 import { TidalTypeText } from "@/components/ui/tidal-type-text";
 import { supabase } from "@/lib/supabase";
 
-export const metadata = { title: "News | Golden Anvil Co" };
+export const metadata = page("News", "Latest news and updates from Golden Anvil Co.", "/news");
 export const dynamic = "force-dynamic";
 
 export default async function News() {
