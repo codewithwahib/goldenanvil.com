@@ -1,5 +1,5 @@
 // apna asal domain yahan likhein
-export const SITE_URL = "https://goldenanvil.com";
+export const SITE_URL = "https://goldenanvilcom.vercel.app";
 
 export const page = (title: string, description: string, path: string) => ({
   title,
